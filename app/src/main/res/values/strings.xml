@@ -1,6 +1,8 @@
 <resources>
     <string name="app_name">Pasek</string>
+    <string name="title_main">Strona główna</string>
     <string name="title_about">O aplikacji</string>
+    <string name="title_details">Zamówienie: %1$s</string>
 
     <string name="action_share">Udostępnij</string>
     <string name="action_clear">Wyczyść</string>
@@ -11,6 +13,11 @@
 
     <string name="label_name">Imię i nazwisko</string>
     <string name="hint_name">Jan Kowalski</string>
+    <string name="label_order">Pozycja zamówienia</string>
+    <string name="hint_order">pizza</string>
+    <string name="btn_open_details">Otwórz podgląd zamówienia</string>
+    <string name="details_summary">Wybrano pozycję: %1$s</string>
+
     <string name="setting_notifications">Powiadomienia</string>
     <string name="setting_dark">Tryb ciemny</string>
 
@@ -18,5 +25,5 @@
     <string name="cleared">Wyczyszczono</string>
     <string name="share_via">Udostępnij przez</string>
     <string name="error_no_app">Brak aplikacji do obsługi tej czynności</string>
-    <string name="nothing_to_share">Najpierw wpisz imię</string>
+    <string name="nothing_to_share">Najpierw wpisz imię lub zamówienie</string>
 </resources>
