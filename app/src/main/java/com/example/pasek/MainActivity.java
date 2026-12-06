@@ -5,15 +5,20 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+
 public class MainActivity extends AppCompatActivity {
 
     private EditText etName;
+    private View sectionForm;
+    private View sectionSettings;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,6 +29,35 @@ public class MainActivity extends AppCompatActivity {
         setSupportActionBar(toolbar);
 
         etName = findViewById(R.id.etName);
+        sectionForm = findViewById(R.id.sectionForm);
+        sectionSettings = findViewById(R.id.sectionSettings);
+
+        setUpBottomNavigation();
+    }
+
+    private void setUpBottomNavigation() {
+        BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
+        bottomNav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_form) {
+                showSection(true);
+                return true;
+            } else if (id == R.id.nav_settings) {
+                showSection(false);
+                return true;
+            }
+            return false;
+        });
+    }
+
+    private void showSection(boolean form) {
+        if (form) {
+            sectionForm.setVisibility(View.VISIBLE);
+            sectionSettings.setVisibility(View.GONE);
+        } else {
+            sectionForm.setVisibility(View.GONE);
+            sectionSettings.setVisibility(View.VISIBLE);
+        }
     }
 
     @Override
