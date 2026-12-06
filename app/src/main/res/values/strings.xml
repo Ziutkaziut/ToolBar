@@ -1,3 +1,22 @@
 <resources>
     <string name="app_name">Pasek</string>
+    <string name="title_about">O aplikacji</string>
+
+    <string name="action_share">Udostępnij</string>
+    <string name="action_clear">Wyczyść</string>
+    <string name="action_about">O aplikacji</string>
+
+    <string name="nav_form">Formularz</string>
+    <string name="nav_settings">Ustawienia</string>
+
+    <string name="label_name">Imię i nazwisko</string>
+    <string name="hint_name">Jan Kowalski</string>
+    <string name="setting_notifications">Powiadomienia</string>
+    <string name="setting_dark">Tryb ciemny</string>
+
+    <string name="about_text">Aplikacja szkoleniowa.\nTechnik programista, klasa 5.</string>
+    <string name="cleared">Wyczyszczono</string>
+    <string name="share_via">Udostępnij przez</string>
+    <string name="error_no_app">Brak aplikacji do obsługi tej czynności</string>
+    <string name="nothing_to_share">Najpierw wpisz imię</string>
 </resources>
