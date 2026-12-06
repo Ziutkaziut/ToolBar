@@ -8,9 +8,12 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.CompoundButton;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.graphics.Insets;
@@ -18,6 +21,10 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.switchmaterial.SwitchMaterial;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -25,6 +32,12 @@ public class MainActivity extends AppCompatActivity {
     private EditText etOrder;
     private View sectionForm;
     private View sectionSettings;
+
+    private SwitchMaterial swNotifications;
+    private SwitchMaterial swDark;
+    private SwitchMaterial swSound;
+    private SwitchMaterial swAutosave;
+    private TextView tvActiveSettings;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,6 +58,7 @@ public class MainActivity extends AppCompatActivity {
         btnOpenDetails.setOnClickListener(v -> openDetails());
 
         setUpBottomNavigation();
+        setUpSettings();
     }
 
     private void applyTopInset(View target) {
@@ -58,6 +72,66 @@ public class MainActivity extends AppCompatActivity {
             }
             return windowInsets;
         });
+    }
+
+    private void setUpSettings() {
+        swNotifications = findViewById(R.id.swNotifications);
+        swDark = findViewById(R.id.swDark);
+        swSound = findViewById(R.id.swSound);
+        swAutosave = findViewById(R.id.swAutosave);
+        tvActiveSettings = findViewById(R.id.tvActiveSettings);
+
+        CompoundButton.OnCheckedChangeListener listener = (buttonView, isChecked) -> updateActiveSettingsText();
+
+        swNotifications.setOnCheckedChangeListener(listener);
+        swDark.setOnCheckedChangeListener(listener);
+        swSound.setOnCheckedChangeListener(listener);
+        swAutosave.setOnCheckedChangeListener(listener);
+
+        applyDefaultSwitchStates();
+    }
+
+    private void applyDefaultSwitchStates() {
+        swNotifications.setChecked(true);
+        swDark.setChecked(false);
+        swSound.setChecked(true);
+        swAutosave.setChecked(false);
+        updateActiveSettingsText();
+    }
+
+    private void updateActiveSettingsText() {
+        List<String> enabled = new ArrayList<>();
+        if (swNotifications.isChecked()) {
+            enabled.add(getString(R.string.setting_notifications));
+        }
+        if (swDark.isChecked()) {
+            enabled.add(getString(R.string.setting_dark));
+        }
+        if (swSound.isChecked()) {
+            enabled.add(getString(R.string.setting_sound));
+        }
+        if (swAutosave.isChecked()) {
+            enabled.add(getString(R.string.setting_autosave));
+        }
+
+        if (enabled.isEmpty()) {
+            tvActiveSettings.setText(getString(R.string.active_settings_none));
+        } else {
+            String joined = String.join(", ", enabled);
+            tvActiveSettings.setText(getString(R.string.active_settings_prefix, joined));
+        }
+    }
+
+    private void showResetDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.dialog_reset_title)
+                .setMessage(R.string.dialog_reset_message)
+                .setPositiveButton(R.string.dialog_yes, (dialog, which) -> {
+                    applyDefaultSwitchStates();
+                    Toast.makeText(this, R.string.defaults_restored, Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton(R.string.dialog_no, null)
+                .show();
     }
 
     private void openDetails() {
@@ -111,6 +185,9 @@ public class MainActivity extends AppCompatActivity {
             return true;
         } else if (id == R.id.action_clear) {
             clearForm();
+            return true;
+        } else if (id == R.id.action_reset_defaults) {
+            showResetDialog();
             return true;
         } else if (id == R.id.action_about) {
             startActivity(new Intent(this, AboutActivity.class));

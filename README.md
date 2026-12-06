@@ -17,3 +17,10 @@ Po zamianie `app:showAsAction` na `android:showAsAction` projekt kompiluje się 
 ### Dlaczego ostatnia linia `onOptionsItemSelected` to `return super.onOptionsItemSelected(item)`, a nie `return false`?
 
 Wywołanie `super.onOptionsItemSelected(item)` przekazuje nieobsłużone w danej aktywności zdarzenia kliknięcia pozycji menu dalej do klasy nadrzędnej (`AppCompatActivity`). Dzięki temu klasa bazowa może obsłużyć akcje systemowe – przede wszystkim strzałkę nawigacji w górę (`android.R.id.home`) na podstawie `android:parentActivityName` z `AndroidManifest.xml` (zamiast zwracać `false` i zatrzymywać domyślne zachowanie klasy nadrzędnej).
+
+
+Zad. 3
+
+### Dlaczego ustawienia znikają po zamknięciu aplikacji?
+
+Stan przełączników (`SwitchMaterial`) jest przechowywany wyłącznie w pamięci operacyjnej (RAM) jako stan kontrolek widoku podczas działania procesu aplikacji. Po zamknięciu aktywności i zakończeniu procesu przez system pamięć ta jest zwalniana, a przy kolejnym uruchomieniu aplikacja tworzy nowe widoki i ustawia stan początkowy, ponieważ nie zapisuje jeszcze wartości w trwałej pamięci (np. `SharedPreferences` czy bazie danych).

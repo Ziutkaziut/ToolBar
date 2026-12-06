@@ -71,17 +71,40 @@
         android:padding="16dp"
         android:visibility="gone">
 
-        <CheckBox
-            android:id="@+id/cbNotifications"
-            android:layout_width="wrap_content"
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swNotifications"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/setting_notifications" />
 
-        <CheckBox
-            android:id="@+id/cbDark"
-            android:layout_width="wrap_content"
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swDark"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:text="@string/setting_dark" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swSound"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/setting_sound" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swAutosave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/setting_autosave" />
+
+        <TextView
+            android:id="@+id/tvActiveSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/active_settings_none"
+            android:textSize="16sp" />
     </LinearLayout>
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
